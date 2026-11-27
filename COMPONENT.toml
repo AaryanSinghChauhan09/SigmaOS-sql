@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-sql"
+version = "0.1.0"
+category = "data-science"
+description = "SQL query engine and schema management for SigmaOS"
