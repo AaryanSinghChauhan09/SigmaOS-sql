@@ -74,7 +74,15 @@ fn main() {
     let mut engine = SqlEngine::new();
 
     match cli.command {
-        Commands::Add { id, name, dialect, host, port, database, username } => {
+        Commands::Add {
+            id,
+            name,
+            dialect,
+            host,
+            port,
+            database,
+            username,
+        } => {
             let dialect = match dialect.to_lowercase().as_str() {
                 "postgresql" => Dialect::PostgreSQL,
                 "mysql" => Dialect::MySQL,
@@ -86,10 +94,18 @@ fn main() {
                 }
             };
             let mut conn = Connection::new(&id, &name, dialect);
-            if let Some(h) = host { conn.host = h; }
-            if let Some(p) = port { conn.port = p; }
-            if let Some(d) = database { conn.database = d; }
-            if let Some(u) = username { conn.username = u; }
+            if let Some(h) = host {
+                conn.host = h;
+            }
+            if let Some(p) = port {
+                conn.port = p;
+            }
+            if let Some(d) = database {
+                conn.database = d;
+            }
+            if let Some(u) = username {
+                conn.username = u;
+            }
             match engine.add_connection(conn) {
                 Ok(_) => println!("Connection '{}' added successfully", id),
                 Err(e) => {
@@ -98,19 +114,23 @@ fn main() {
                 }
             }
         }
-        Commands::Remove { id } => {
-            match engine.remove_connection(&id) {
-                Ok(_) => println!("Connection '{}' removed successfully", id),
-                Err(e) => {
-                    eprintln!("Error removing connection: {}", e);
-                    std::process::exit(1);
-                }
+        Commands::Remove { id } => match engine.remove_connection(&id) {
+            Ok(_) => println!("Connection '{}' removed successfully", id),
+            Err(e) => {
+                eprintln!("Error removing connection: {}", e);
+                std::process::exit(1);
             }
-        }
+        },
         Commands::ListConnections => {
             println!("Connections ({}):", engine.connection_count());
             for conn in engine.list_connections() {
-                println!("  {} ({}) - {} [{}]", conn.id, conn.name, conn.dialect, conn.connection_string());
+                println!(
+                    "  {} ({}) - {} [{}]",
+                    conn.id,
+                    conn.name,
+                    conn.dialect,
+                    conn.connection_string()
+                );
             }
         }
         Commands::Execute { connection_id, sql } => {

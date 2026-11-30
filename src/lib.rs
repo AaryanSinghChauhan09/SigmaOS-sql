@@ -172,7 +172,11 @@ impl SqlEngine {
         self.connections.len()
     }
 
-    pub fn execute_query(&mut self, connection_id: &str, sql: &str) -> Result<QueryResult, SqlError> {
+    pub fn execute_query(
+        &mut self,
+        connection_id: &str,
+        sql: &str,
+    ) -> Result<QueryResult, SqlError> {
         if sql.trim().is_empty() {
             return Err(SqlError::EmptyQuery);
         }
@@ -192,7 +196,9 @@ impl SqlEngine {
             && !sql_upper.starts_with("SHOW")
             && !sql_upper.starts_with("DESCRIBE")
         {
-            return Err(SqlError::InvalidSyntax("query must start with a valid SQL keyword".into()));
+            return Err(SqlError::InvalidSyntax(
+                "query must start with a valid SQL keyword".into(),
+            ));
         }
 
         // Add to history
@@ -259,7 +265,9 @@ impl SqlEngine {
         let base = std::env::var("XDG_STATE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|_| {
-                let mut p = std::env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("/tmp"));
+                let mut p = std::env::var("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|_| PathBuf::from("/tmp"));
                 p.push(".local/state");
                 p
             });
@@ -303,7 +311,9 @@ impl SqlEngine {
 }
 
 impl Default for SqlEngine {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
