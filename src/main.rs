@@ -160,7 +160,7 @@ fn main() {
             }
         }
         Commands::Save { path } => {
-            let p = path.unwrap_or_else(|| SqlEngine::state_path());
+            let p = path.unwrap_or_else(SqlEngine::state_path);
             match engine.save_to(&p) {
                 Ok(_) => println!("State saved to {}", p.display()),
                 Err(e) => {
@@ -170,7 +170,7 @@ fn main() {
             }
         }
         Commands::Load { path } => {
-            let p = path.unwrap_or_else(|| SqlEngine::state_path());
+            let p = path.unwrap_or_else(SqlEngine::state_path);
             match SqlEngine::load_from(&p) {
                 Ok(loaded) => {
                     let _ = loaded; // Load state but don't use in this session
