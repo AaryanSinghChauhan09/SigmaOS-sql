@@ -211,7 +211,7 @@ impl SqlEngine {
         let query_id = format!("q{}", self.queries.len() + 1);
         let timestamp = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_secs();
 
         let query = Query {
