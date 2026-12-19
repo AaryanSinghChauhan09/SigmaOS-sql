@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sql-maintenance
-description: Maintain SigmaOS-sql (system): SQL query engine and schema management for SigmaOS
+description: "Maintain SigmaOS-sql (system): SQL query engine and schema management for SigmaOS"
 ---
 
 # SigmaOS-sql Maintenance & Parity Skill
