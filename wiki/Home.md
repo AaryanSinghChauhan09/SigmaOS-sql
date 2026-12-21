@@ -4,7 +4,7 @@ SQL query engine and schema management for SigmaOS
 
 ## Overview
 
-`SigmaOS-sql` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-sql` — SQL query engine and schema management for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
