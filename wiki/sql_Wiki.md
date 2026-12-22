@@ -6,7 +6,7 @@ SQL query engine and schema management for SigmaOS
 
 SigmaOS-sql is a SigmaOS component. **Category:** data-science
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-sql`
 
 **Depends on:** (none)
 
