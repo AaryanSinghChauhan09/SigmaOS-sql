@@ -9,4 +9,4 @@ provides = ["sigmaos-sql"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
